@@ -258,6 +258,10 @@ void SystemInit (void)
   /* dual core CM7 or single core line */
   if((DBGMCU->IDCODE & 0xFFFF0000U) < 0x20000000U)
   {
+    // jdubovsky note: this below line is from ST and is meant to address an item
+    // in the errata "STM32H743xI Errata sheet" for rev Y device limitations:
+    // sect 2.2.15 "Reading from AXI SRAM might lead to data read corruption";
+    // they're setting AXI_TARG7_FN_MOD bit READ_ISS_OVERRIDE to 1.
     /* if stm32h7 revY*/
     /* Change  the switch matrix read issuing capability to 1 for the AXI SRAM target (Target 7) */
     *((__IO uint32_t*)0x51008108) = 0x000000001U;
