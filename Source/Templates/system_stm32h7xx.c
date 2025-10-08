@@ -298,6 +298,15 @@ void SystemInit (void)
 #endif /* USER_VECT_TAB_ADDRESS */
 
 #endif /*DUAL_CORE && CORE_CM4*/
+
+  /*
+    Morningstar bootloader addition.
+
+    Enable the custom bus fault exception handler. Used to safely recover from
+    reading corrupted internal flash memory.
+  */
+  SCB->SHCSR |= SCB_SHCSR_BUSFAULTENA_Msk;
+
 }
 
 /**
